@@ -205,13 +205,14 @@ td.r,th.r{text-align:right}
 </style>
 <section id="budget" class="band bud">
  <div class="wrap">
-  <h2>预算（每人，不含各自往返大陆及 HNL→ITO 机票）</h2>
+  <h2>预算（每人，含芝加哥往返夏威夷机票）</h2>
   <div class="tot">
    <div><b class="num" id="tUsd"></b><div class="mute">每人约（美元）</div></div>
    <div><b class="num" id="tCny" style="font-size:clamp(28px,4.5vw,40px)"></b><div class="mute">折合人民币（按携程的 1 USD ≈ ¥6.67）</div></div>
   </div>
   <div class="lg"><span style="--c:var(--leaf)">已付 / 已确定</span><span style="--c:var(--lava)">估算</span></div>
   <div class="rows" id="rows"></div>
+   <p class="mute" style="font-size:14px;margin-top:16px">芝加哥 ↔ 夏威夷往返机票按 <span class="num">¥4,726/人</span> 计入，沿用本页汇率 <span class="num">1 USD = ¥6.67</span>，折合约 <span class="num">$708.55/人</span>。本表暂不计 HNL→ITO 机票。</p>
    <p class="mute" style="font-size:14px;margin-top:16px">Oʻahu 租车、停车、餐饮仍为估算。Maunakea 观星团按 12/12 确认邮件中的实际已付总额计入，税费不再另加：Taikobo Hawaii 两人共 $664.26（每人 $332.13），Hawaii Forest &amp; Trail 两人共 $730.70（每人 $365.35），合计 $1,394.96。上方预算按四人平均 $348.74/人展示；如各付各的，以各组金额为准。酒店四人均摊：总计 <span class="num" id="hotelTot"></span>。</p>
    <p class="mute" style="font-size:14px;margin-top:8px">新增古兰尼牧场按 <a href="https://www.kualoa.com/tours-and-activities/jurassic-adventure-tour" target="_blank" rel="noopener noreferrer">Jurassic Adventure Tour</a> 成人 $149.95 + 4.712% 税，约 $157/人；<a href="https://ohanasurfproject.com/lessons/surfing-lessons/" target="_blank" rel="noopener noreferrer">Ohana Surf Project</a> 2 小时普通团课官网 $120/人（税费另计），若四人包一位教练则 $150/人起。<a href="https://sharktourshawaii.com/shark-diving-tour/" target="_blank" rel="noopener noreferrer">North Shore Shark Adventures</a> 官网成人优惠 $112 起，预算暂留 $140/人。参考价核对于 12/12，实际价格、余位和取消条款以预订页面为准；这版未计恐龙湾门票。</p>
  </div>
@@ -284,6 +285,7 @@ document.getElementById('ppl').innerHTML=tl.map(g=>`<div class="who"><h3>${g.d}<
 
 const hotelCny=2329.81+613.73+1485.10+4447.68+1425.46;
 const items=[
+ {k:"芝加哥↔夏威夷往返机票",usd:4726/R,s:"paid",note:'$'+(4726/R).toFixed(2)},
  {k:"酒店（3 家 7 晚）",usd:hotelCny/R/4,s:"paid"},
  {k:"KOA→HNL 西南",usd:613/R,s:"paid"},
  {k:"大岛租车（已订 $320）",usd:320/4,s:"paid"},
