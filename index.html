@@ -205,14 +205,14 @@ td.r,th.r{text-align:right}
 </style>
 <section id="budget" class="band bud">
  <div class="wrap">
-  <h2>预算（每人，不含各自往返大陆机票）</h2>
+  <h2>预算（每人，不含各自往返大陆及 HNL→ITO 机票）</h2>
   <div class="tot">
    <div><b class="num" id="tUsd"></b><div class="mute">每人约（美元）</div></div>
    <div><b class="num" id="tCny" style="font-size:clamp(28px,4.5vw,40px)"></b><div class="mute">折合人民币（按携程的 1 USD ≈ ¥6.67）</div></div>
   </div>
   <div class="lg"><span style="--c:var(--leaf)">已付 / 已确定</span><span style="--c:var(--lava)">估算</span></div>
   <div class="rows" id="rows"></div>
-   <p class="mute" style="font-size:14px;margin-top:16px">HNL→ITO 按 Alaska 官网 12 月中旬单程 $100–130 的低价估成 $115，实际以订单为准。Oʻahu 租车、停车、餐饮是按 12 月旺季的常见价格估的；Maunakea 观星团两组价格不同（税前 $300 和 $330），按平均 $315 算，另加税。酒店四人均摊：总计 <span class="num" id="hotelTot"></span>。</p>
+   <p class="mute" style="font-size:14px;margin-top:16px">Oʻahu 租车、停车、餐饮仍为估算。Maunakea 观星团按 12/12 确认邮件中的实际已付总额计入，税费不再另加：Taikobo Hawaii 两人共 $664.26（每人 $332.13），Hawaii Forest &amp; Trail 两人共 $730.70（每人 $365.35），合计 $1,394.96。上方预算按四人平均 $348.74/人展示；如各付各的，以各组金额为准。酒店四人均摊：总计 <span class="num" id="hotelTot"></span>。</p>
    <p class="mute" style="font-size:14px;margin-top:8px">新增古兰尼牧场按 <a href="https://www.kualoa.com/tours-and-activities/jurassic-adventure-tour" target="_blank" rel="noopener noreferrer">Jurassic Adventure Tour</a> 成人 $149.95 + 4.712% 税，约 $157/人；<a href="https://ohanasurfproject.com/lessons/surfing-lessons/" target="_blank" rel="noopener noreferrer">Ohana Surf Project</a> 2 小时普通团课官网 $120/人（税费另计），若四人包一位教练则 $150/人起。<a href="https://sharktourshawaii.com/shark-diving-tour/" target="_blank" rel="noopener noreferrer">North Shore Shark Adventures</a> 官网成人优惠 $112 起，预算暂留 $140/人。参考价核对于 12/12，实际价格、余位和取消条款以预订页面为准；这版未计恐龙湾门票。</p>
  </div>
 </section>
@@ -286,13 +286,12 @@ const hotelCny=2329.81+613.73+1485.10+4447.68+1425.46;
 const items=[
  {k:"酒店（3 家 7 晚）",usd:hotelCny/R/4,s:"paid"},
  {k:"KOA→HNL 西南",usd:613/R,s:"paid"},
- {k:"HNL→ITO 岛间（估）",usd:115,s:"est"},
  {k:"大岛租车（已订 $320）",usd:320/4,s:"paid"},
  {k:"大岛油费",usd:50/4,s:"est"},
  {k:"Oʻahu 租车 + 停车 + 油",usd:300/4,s:"est"},
  {k:"机场 ↔ Waikiki 打车",usd:45/4,s:"est"},
  {k:"门票（火山、瀑布、钻石头）",usd:7.5+7.5+5,s:"est"},
- {k:"Maunakea 观星团（已订，税前 $300 / $330）",usd:315,s:"paid"},
+ {k:"Maunakea 观星团（已付，含税费均摊）",usd:(664.26+730.70)/4,s:"paid"},
  {k:"Waikiki 冲浪团课（2 小时）",usd:120,s:"est"},
  {k:"北岸鲨鱼笼潜（预留）",usd:140,s:"est"},
  {k:"古兰尼牧场（侏罗纪探险，含税）",usd:149.95*1.04712,s:"est"},
@@ -309,7 +308,7 @@ document.getElementById('rows').innerHTML=items.map(i=>`<div class="row"><span>$
 const days=[
  {d:"12/15",w:"周二",pl:"住 Hilo · 晚上取车",big:1,h:"抵达，飞去大岛",st:[["16:20","Xinyao落地 HNL（T2），步行到 T1 重新安检"],["17:59","AS1112 飞 Hilo，18:56 到 ITO"],["19:30","ITO Hertz 取车，10 分钟到 Grand Naniloa"],["20:00","入住；KTA 超市或附近简单吃"]],eat:"<b>吃：</b>KTA Super Store 熟食和 poke 当夜宵，第二天早上再好好吃"},
  {d:"12/16",w:"周三",pl:"住 Hilo · 自驾",big:1,h:"火山国家公园一整天",st:[["07:00","Hilo 农夫市场（周三是大集），买水果早餐"],["08:00","彩虹瀑布 Rainbow Falls，10 分钟就够"],["09:00","开 45 分钟进火山国家公园，先去 Kīlauea 观景台和蒸汽口 Steam Vents"],["10:00","徒步 Kīlauea Iki 步道：下到一个火山口的凝固熔岩湖面上走一圈，约 6.4 公里，2–3 小时"],["13:00","Nāhuku 熔岩隧道（里面灯坏了，带手电）"],["14:00","Chain of Craters Road 一路开到海边 Hōlei 海拱（单程约 1 小时）"],["17:30","回到火山口一带看日落；如果正在喷发，天黑后在 Keanakākoʻi 等观景点看红光"],["20:00","开回 Hilo"]],eat:"<b>吃：</b>午饭自带（步道上没有吃的）；有条件可以在 Volcano House 靠火山口的位置吃晚饭",alt:"带外套和防滑运动鞋：火山口海拔约 1,200 米，晚上 10 多度还有风。Kīlauea 活跃时公园会临时关部分步道，出发前看 NPS 官网公告。公园门票按车收（官网标准票 $15–30，2026 年起对非美国居民的规定有调整，买前确认）。"},
- {d:"12/17",w:"周四",pl:"住 Kona · 自驾",big:1,h:"瀑布 + 横穿大岛 + Maunakea 山顶日落观星",st:[["08:00","Hilo 退房，行李装车"],["08:30","ʻAkaka 瀑布州立公园一开门就去（Hilo 北 25 分钟，非居民 $5/人 + $10 停车，只收卡）"],["09:30","从瀑布出发走 Saddle Road 横穿到 Kona，约 2 小时，路过 Maunakea 和 Mauna Loa 之间的熔岩原"],["11:45","到 Kona：先把行李寄存在 Holiday Inn Express 前台、车停酒店，再吃午饭"],["13:00","两组分头出发（集合时间和地点以各自确认邮件为准）：两人跟 Taikobo Hawaii，两人跟 Hawaii Forest &amp; Trail，都是山顶看日落 + 半山腰用望远镜观星"],["21:00","大约 21:00–22:00 回到 Kona，走回酒店入住"]],eat:"<b>吃：</b>早上在 Hilo 买点吃的路上吃；午饭 Kona 的 Da Poke Shack；晚饭团里一般包（Hawaii Forest &amp; Trail 含晚餐，Taikobo 看确认邮件）",alt:"Hawaii Forest &amp; Trail 一般 13:30–15:00 从 Kona 出发，在 Courtyard King Kamehameha（Kailua 码头旁，离酒店走路几分钟）集合要提前 15 分钟到。山顶海拔 4,200 米，晚上会到零度以下：穿长裤、包脚的鞋，带帽子和厚外套（Hawaii Forest &amp; Trail 提供带帽的大棉衣）。要求 13 岁以上、24 小时内没潜水，感冒或身体不舒服别上山。两个团都可以提前 24 小时免费取消。"},
+ {d:"12/17",w:"周四",pl:"住 Kona · 两组不同集合点",big:1,h:"瀑布 + 横穿大岛 + Maunakea 山顶日落观星",st:[["07:45","Hilo 退房，行李装车，提前买好早餐和简餐"],["08:30","ʻAkaka 瀑布州立公园短逛，09:15 前出发；路上若有延误，优先缩短或跳过瀑布，确保赶上两组接送"],["09:15","走 Saddle Road 横穿到 Kona，车程预留约 2–2.25 小时"],["11:30","到 Holiday Inn Express 前台寄存行李（提前确认可寄存和晚归入住）；大箱子不带上团"],["11:45","在酒店附近简单吃午饭、补水和分好随身包；Taikobo 组先吃够，不绕路去远处餐厅"],["12:15","Taikobo 两人开租车去办公室集合点，路程和停车预留约 30 分钟；另一组留在市区步行去码头旁酒店"],["12:45","Taikobo 组提前到办公室停车场等候：73-5576 Kauhola St, Suite 2, Kailua-Kona；<a href='https://maunakeasunset.com/pickup-locations/' target='_blank' rel='noopener noreferrer'>官网说明此集合点免费停车</a>"],["12:55","Hawaii Forest &amp; Trail 两人从酒店出发去 King Kamehameha Courtyard Marriott，步行预留 15–20 分钟"],["13:10","Taikobo Hawaii 确认接送时间；Hawaii Forest &amp; Trail 组此时也应已到集合点：靠停车场及收费岗亭的长椅，避开酒店大门"],["13:25","Hawaii Forest &amp; Trail 确认接送时间，邮件提示司机可能有 15 分钟到达窗口；13:40 是团名中的开始时间，不用等到那时才集合"],["22:10","两封邮件均列预计 22:10 结束，实际返程以导游为准。Taikobo 组回办公室取车再开回酒店；Hawaii Forest &amp; Trail 组从约定下车点返回酒店，提前确认晚间回程"]],eat:"<b>吃：</b>Taikobo 不含正餐，只提供少量零食；午饭提前吃好，自备简餐并按导游安排食用，适应海拔时避免吃得过饱。Hawaii Forest &amp; Trail 含野餐晚饭，两人均选 Southwest Chicken Stew，另有热饮和甜点。",alt:"<b>时间：</b>以上均为夏威夷当地时间 HST，以确认邮件正文的接送时间为准。<br><b>带什么：</b>长裤、保暖上衣、厚袜子、包脚鞋、帽子和水；Taikobo 每人至少带 1 升水、建议自备手套，并在出发前完成在线 waiver（链接在各自确认邮件中）。Taikobo 提供带帽厚外套；Hawaii Forest &amp; Trail 提供厚外套和手套。山顶可能低于零度。<br><b>停车：</b>本安排把共用租车留在 Taikobo 办公室；Hawaii Forest &amp; Trail 组步行集合。若改为在 King Kamehameha 酒店停车，要把停车票带给导游验证，邮件列验证后停车费 $10。<br><b>取消：</b>Taikobo 本次两人团须最晚 12/16 中午 12:00 HST 通知，才符合全额退款或抵用额条件；Hawaii Forest &amp; Trail 本次普通团按邮件要求至少提前 24 小时通知可全额退款。<br><b>上山：</b>遵守各团年龄、健康与潜水限制；Hawaii Forest &amp; Trail 明确不接待 24 小时内水肺潜水者。山顶道路和天气可能影响登顶，以导游当天安排为准。"},
  {d:"12/18",w:"周五",pl:"住 Waikiki · 不开车",h:"回 Oʻahu，烟花夜",st:[["07:30","Kona 咖啡庄园早餐（Greenwell Farms 等有免费参观）"],["09:30","KOA 还 Hertz（先加满油），西南值机（只有登机箱，不用托运）"],["11:40","WN2268 → HNL 12:30"],["13:30","打车去 Waikiki（约 30–40 分钟），先寄存行李"],["15:00","入住 Ambassador；去海滩、Duke 雕像、看日落（约 17:55）"],["19:45","Hilton Hawaiian Village 周五烟花，海滩上免费看（冬季 7:45 开始）"]],eat:"<b>吃：</b>丸龟制面 Marukame Udon（排队快）、Duke's Waikiki"},
  {d:"12/19",w:"周六",pl:"住 Waikiki · 不开车",h:"钻石头火山口徒步 + Waikiki 冲浪 + 购物",st:[["08:00","酒店出发，打车约 10–15 分钟到钻石头入口（8:00–9:00 场已订，4 人，Entry only；一个二维码 4 人共用，大家一起进），9 点前进去就行"],["08:30","爬上火山口边缘看 Waikiki，往返约 1.5–2 小时"],["10:30","下山；有余力可短逛 KCC 农夫市场，随后打车回 Waikiki"],["11:00","Waikiki 简单吃午饭、换泳衣；Leonard's 甜甜圈留到之后有空再去"],["11:30","按冲浪学校通知集合、签到，留出换装和去海滩的时间"],["12:00","拟订 Waikiki 2 小时初学者冲浪课，可选 <a href='https://ohanasurfproject.com/lessons/surfing-lessons/' target='_blank' rel='noopener noreferrer'>Ohana Surf Project</a>；普通团课 $120/人，四人专属一位教练 $150/人起，要会游泳，装备由店家提供"],["14:30","冲洗、休息后去 Ala Moana Center 购物；累了可以缩短购物时间"],["17:30","过马路走到 Magic Island 看日落（约 17:55），晚饭回 Ala Moana Center 吃"]],eat:"<b>吃：</b>Waikiki 饭团 / poke，Ala Moana 美食街",alt:"冲浪课还没订，12:00 是目标时段；预订前确认集合地点、税费、取消条款和四人是否能同组。初学者放在 Waikiki 上课，北岸留给看浪。"},
  {d:"12/20",w:"周日",pl:"住 Waikiki · 自驾",h:"古兰尼牧场（侏罗纪取景地）+ Lanikai 海滩",st:[["08:00","Waikiki 取车、买早餐；订车时先确认周日柜台营业时间"],["08:30","出发去古兰尼牧场 Kualoa Ranch，车程预留 60–75 分钟"],["09:45","到牧场停车、取票，给 10:30 场预留 45 分钟签到；实际按订单要求到场"],["10:30","拟订 <a href='https://www.kualoa.com/tours-and-activities/jurassic-adventure-tour' target='_blank' rel='noopener noreferrer'>Jurassic Adventure Tour</a>，约 2.5 小时，跟导游坐车进入《侏罗纪公园 / 世界》取景山谷；成人约 $157/人含税"],["13:00","牧场午饭、洗手间和简单休息"],["13:45","开往 Kailua Beach Park，路上和找车位预留约 1 小时"],["14:45","在 Kailua Beach Park 合法停车、使用洗手间，再沿公共道路步行约 20–30 分钟到 Lanikai"],["15:15","Lanikai 海滩留到约 16:45：看双子岛 Mokulua、拍照、躺沙滩；是否下水看当天海况"],["16:45","步行回停车场，之后开回 Waikiki 吃晚饭"]],eat:"<b>吃：</b>牧场 Aunty Pat's Café 午饭；Kailua 的 Kalapawai Market / Island Snow 视时间再去",alt:"牧场还没订，10:30 是目标场次，先找 12/20 上午四人余位；如果只剩其他场次，连同取车和海滩时间一起调整。Jurassic Adventure 满员或想省预算，可选 <a href='https://www.kualoa.com/tours-and-activities/movie-sites-ranch-tour' target='_blank' rel='noopener noreferrer'>Movie Sites &amp; Ranch Tour</a>（约 90 分钟，成人 $59.95 + 税，路线不同）。Lanikai 无公共停车场、洗手间和救生员，走公共海滩通道，不挡住宅车道，带水和毛巾；停车以现场标志为准。恐龙湾、灯塔步道和 Pali 观景台不塞进这天；恐龙湾只作为整段替换牧场的备选，想换时再查预约。"},
@@ -321,7 +320,8 @@ document.getElementById('days').innerHTML=days.map(x=>`<article class="day"><div
 const bk=[
  ["car1","大岛租车 Hertz（已订）","打电话确认 ITO 柜台 19:30 还开着","出发前"],
  ["car2","Oʻahu 租车（12/20 08:00 Waikiki 取 → 12/22 HNL 还）","确认周日 08:00 能取车；若柜台更晚开门，调整牧场场次。顺便问 Ambassador 停车费","现在"],
- ["night","Maunakea 日落观星团 12/17（已订）","两人 Taikobo Hawaii 税前 $300/人，两人 Hawaii Forest & Trail 税前 $330/人；提前 24 小时可退","已完成"],
+ ["night","Maunakea 日落观星团 12/17（两组均已付）","Taikobo 两人 $664.26，13:10 办公室停车场接送；Hawaii Forest &amp; Trail 两人 $730.70，13:25 King Kamehameha 酒店停车场旁长椅集合。Taikobo 不含正餐；取消时限见 12/17 详情","已完成"],
+ ["night-ready","观星团出发前准备","Taikobo 两人完成确认邮件里的在线 waiver；各自备好水、保暖衣物与餐食，确认两组晚间返程，并提前向 Kona 酒店确认寄存行李和晚归入住","12/16 前"],
  ["dh","钻石头 12/19 8:00–9:00 场（已订，4 人）","二维码只能扫一次，存在手机里","已完成"],
  ["ranch","古兰尼牧场 12/20 上午（目标 10:30）","优先 <a href='https://www.kualoa.com/tours-and-activities/jurassic-adventure-tour' target='_blank' rel='noopener noreferrer'>Jurassic Adventure Tour</a>，四人同场，约 2.5 小时、含税约 $157/人；提前 45 分钟到。确认余位后再锁定当天时间","优先订"],
  ["shark","北岸鲨鱼笼潜 12/21 上午（目标 09:00）","<a href='https://sharktourshawaii.com/shark-diving-tour/' target='_blank' rel='noopener noreferrer'>North Shore Shark Adventures</a>，Haleʻiwa 港集合，提前 30 分钟签到；官网成人 $112 起，税费和天气退款规则以结账页为准","现在"],
