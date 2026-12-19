@@ -135,7 +135,7 @@ td.r,th.r{text-align:right}
 <section id="overview" class="band">
  <div class="wrap">
   <h2>大致行程</h2>
-  <div class="warn"><b>这版的重点：</b>古兰尼牧场取消。12/19 钻石头 + Waikiki 冲浪，下午自由（Ala Moana 购物 / Magic Island 日落）；12/20 08:00 取车 → 恐龙湾早场浮潜 → 回酒店洗澡换裙子 → 下午开车去 Kahala 拍照；12/21 北岸鲨鱼笼潜 + 海龟 + 看大浪，晚上还车。12/18 07:00 HST 抢 12/20 恐龙湾票，目标 09:00–09:20 的入场场次；冲浪、鲨鱼和恐龙湾仍待预订。Kona 咖啡庄园照常保留。</div>
+  <div class="warn"><b>这版的重点：</b>需要预订的都已订好。12/19 钻石头 + Waikiki 冲浪，下午自由；12/20 上午在 Waikiki 自由活动，13:00 取车，下午开车去 Kahala 拍照；12/21 北岸鲨鱼笼潜 + 海龟 + 看大浪；12/22 开车去 HNL 还车后登机。古兰尼牧场和恐龙湾已取消。</div>
   <h3 style="margin-bottom:10px">岛间航班（4人同行）</h3>
   <div class="grid2">
    <div class="pass">
@@ -213,8 +213,8 @@ td.r,th.r{text-align:right}
   <div class="lg"><span style="--c:var(--leaf)">已付 / 已确定</span><span style="--c:var(--lava)">估算</span></div>
   <div class="rows" id="rows"></div>
    <p class="mute" style="font-size:14px;margin-top:16px">芝加哥 ↔ 夏威夷往返机票按 <span class="num">¥4,726/人</span> 计入，沿用本页汇率 <span class="num">1 USD = ¥6.67</span>，折合约 <span class="num">$708.55/人</span>。本表暂不计 HNL→ITO 机票。</p>
-   <p class="mute" style="font-size:14px;margin-top:16px">Oʻahu 租车、停车、餐饮仍为估算。Maunakea 观星团按 12/12 确认邮件中的实际已付总额计入，税费不再另加：Taikobo Hawaii 两人共 $664.26（每人 $332.13），Hawaii Forest &amp; Trail 两人共 $730.70（每人 $365.35），合计 $1,394.96。上方预算按四人平均 $348.74/人展示；如各付各的，以各组金额为准。酒店四人均摊：总计 <span class="num" id="hotelTot"></span>。</p>
-   <p class="mute" style="font-size:14px;margin-top:8px">古兰尼牧场已取消，不再计入预算。<a href="https://ohanasurfproject.com/lessons/surfing-lessons/" target="_blank" rel="noopener noreferrer">Ohana Surf Project</a> 2 小时普通团课官网 $120/人（税费另计），若四人包一位教练则 $150/人起。<a href="https://sharktourshawaii.com/shark-diving-tour/" target="_blank" rel="noopener noreferrer">North Shore Shark Adventures</a> 官网成人优惠 $112 起，预算暂留 $140/人。参考价核对于 12/12；实际价格、余位和取消条款以预订页面为准；恐龙湾已补回预算：非居民门票 $25 + 2.35% 在线手续费、停车 $3/车；装备租赁另预留 $35/人，市内打车另预留 $120/四人，均为估算，已有装备可扣除对应预算。<a href="https://www.honolulu.gov/dpr/hanauma-bay-nature-preserve/" target="_blank" rel="noopener noreferrer">恐龙湾官方规则</a>核对于 12/13。</p>
+   <p class="mute" style="font-size:14px;margin-top:16px">两段租车按 Hertz 实际账单计入；停车、油费、打车、餐饮仍为估算。Maunakea 观星团按 12/12 确认邮件中的实际已付总额计入，税费不再另加：Taikobo Hawaii 两人共 $664.26（每人 $332.13），Hawaii Forest &amp; Trail 两人共 $730.70（每人 $365.35），合计 $1,394.96。上方预算按四人平均 $348.74/人展示；如各付各的，以各组金额为准。酒店四人均摊：总计 <span class="num" id="hotelTot"></span>。</p>
+   <p class="mute" style="font-size:14px;margin-top:8px">古兰尼牧场已取消，不再计入预算。<a href="https://ohanasurfproject.com/lessons/surfing-lessons/" target="_blank" rel="noopener noreferrer">Ohana Surf Project</a> 2 小时普通团课官网 $120/人（税费另计），若四人包一位教练则 $150/人起。<a href="https://sharktourshawaii.com/shark-diving-tour/" target="_blank" rel="noopener noreferrer">North Shore Shark Adventures</a> 官网成人优惠 $112 起，预算暂留 $140/人。参考价核对于 12/12；实际价格、余位和取消条款以预订页面为准；恐龙湾已取消，不再计入。<a href="https://www.honolulu.gov/dpr/hanauma-bay-nature-preserve/" target="_blank" rel="noopener noreferrer">恐龙湾官方规则</a>核对于 12/13。</p>
  </div>
 </section>
 
@@ -289,18 +289,16 @@ const items=[
  {k:"芝加哥↔夏威夷往返机票",usd:4726/R,s:"paid",note:'$'+(4726/R).toFixed(2)},
  {k:"酒店（3 家 7 晚）",usd:hotelCny/R/4,s:"paid"},
  {k:"KOA→HNL 西南",usd:613/R,s:"paid"},
- {k:"大岛租车（已订 $320）",usd:320/4,s:"paid"},
+ {k:"大岛租车（Hertz 最终账单 $321.66）",usd:321.66/4,s:"paid"},
  {k:"大岛油费",usd:50/4,s:"est"},
- {k:"Oʻahu 租车（新订单 12/20–22，价格待补，暂按 $132）",usd:132/4,s:"paid"},
+ {k:"Oʻahu 租车（12/20–22，$131.11）",usd:131.11/4,s:"paid"},
  {k:"Oʻahu 停车 2 晚 + 油",usd:130/4,s:"est"},
  {k:"机场 → Waikiki 打车（12/18）",usd:45/4,s:"est"},
- {k:"门票（火山、瀑布、钻石头）",usd:7.5+7.5+5,s:"est"},
- {k:"恐龙湾门票 + 在线手续费 + 停车均摊",usd:25*1.0235+3/4,s:"est"},
- {k:"恐龙湾浮潜装备租赁（预留）",usd:35,s:"est"},
- {k:"市内打车（钻石头等，预留）",usd:120/4,s:"est"},
+ {k:"门票（火山、瀑布、钻石头）",usd:7.5+7.5+5,s:"paid"},
+ {k:"市内打车（12/19 钻石头往返等，预留）",usd:60/4,s:"est"},
  {k:"Maunakea 观星团（已付，含税费均摊）",usd:(664.26+730.70)/4,s:"paid"},
- {k:"Waikiki 冲浪团课（2 小时）",usd:120,s:"est"},
- {k:"北岸鲨鱼笼潜（预留）",usd:140,s:"est"},
+ {k:"Waikiki 冲浪团课（2 小时，已订，按 $120 + 4.712% 税）",usd:120*1.04712,s:"paid"},
+ {k:"北岸鲨鱼笼潜（已订，暂按预留 $140）",usd:140,s:"paid"},
  {k:"餐饮（8 天 × $65）",usd:520,s:"est"},
  {k:"零碎 / 纪念品",usd:60,s:"est"}
 ];
@@ -329,7 +327,6 @@ const bk=[
  ["night","Maunakea 日落观星团 12/17（两组均已付）","Taikobo 两人 $664.26，13:10 办公室停车场接送；Hawaii Forest &amp; Trail 两人 $730.70，13:25 King Kamehameha 酒店停车场旁长椅集合。Taikobo 不含正餐；取消时限见 12/17 详情","已完成"],
  ["night-ready","观星团出发前准备","Taikobo 两人完成确认邮件里的在线 waiver；各自备好水、保暖衣物与餐食，确认两组晚间返程，并提前向 Kona 酒店确认寄存行李和晚归入住","12/16 前"],
  ["dh","钻石头 12/19 8:00–9:00 场（已订，4 人）","二维码只能扫一次，存在手机里","已完成"],
- ["hb","恐龙湾 12/20 浮潜（目标 09:00–09:20 入场）","<a href='https://pros.hnl.info/hanauma-bay' target='_blank' rel='noopener noreferrer'>官方预约入口</a>；12/18 07:00 HST 准时抢四人票，优先 09:00，其次 09:10 / 09:20，以实际场次为准。门票含手续费约 $25.59/人，停车 $3/车、装备另计；若仅剩更晚场次先重排再买","12/18 07:00"],
  ["shark","北岸鲨鱼笼潜 12/21 上午（目标 09:00）","<a href='https://sharktourshawaii.com/shark-diving-tour/' target='_blank' rel='noopener noreferrer'>North Shore Shark Adventures</a>，Haleʻiwa 港集合，提前 30 分钟签到；官网成人 $112 起，税费和天气退款规则以结账页为准","现在"],
  ["surf","Waikiki 冲浪课 12/19（目标 12:00–14:00）","<a href='https://ohanasurfproject.com/lessons/surfing-lessons/' target='_blank' rel='noopener noreferrer'>Ohana Surf Project</a>，2 小时普通团课 $120/人；四人专属教练 $150/人起。确认四人同组、游泳要求和集合时间","现在"],
  ["vnp","火山国家公园门票","recreation.gov 买电子票，园区信号差先截图","出发前"],
@@ -337,7 +334,7 @@ const bk=[
 ];
 let done={};try{done=JSON.parse(localStorage.getItem('hi-bk')||'{}')}catch(e){}
 const list=document.getElementById('list'),prog=document.getElementById('prog');
-const booked=new Set(["car1","dh","night","car2"]);
+const booked=new Set(["car1","dh","night","car2","night-ready","shark","surf","vnp","usgs"]);
 const isDone=b=>booked.has(b[0])||!!done[b[0]];
 const paint=()=>{
  const rows=[...bk.filter(b=>!isDone(b)),...bk.filter(isDone)];
